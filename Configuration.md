@@ -16,7 +16,7 @@ local my_mpris_widget = mpris_widget({
 })
 ```
 
-## Configuration properties
+## Properties
 
 ### state_playing
 
