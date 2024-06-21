@@ -40,3 +40,15 @@ mpris_widget({
 
 ### metadata
 
+A `table` with the following `string` properties:
+
+- **album**
+- **album_artist**
+- **art_url**
+- **artist**
+- **icon**
+- **instance** _(e.g.: `firefox.instance_1_1862`)_
+- **player_name** _(e.g.: `firefox`)_
+- **state** _(e.g.: `Playing`)_
+- **title**
+
