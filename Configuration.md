@@ -24,7 +24,7 @@ Displays when a media is playing.
 
 ```lua
 mpris_widget({
-    state_playing="Playing: ",
+    state_playing = "Playing:",
 })
 ```
 
@@ -34,7 +34,7 @@ Displays when a media is paused.
 
 ```lua
 mpris_widget({
-    state_paused="Paused: ",
+    state_paused = "Paused:",
 })
 ```
 
@@ -44,7 +44,7 @@ Maximum characters. Set it to `-1` to disable this parameter.
 
 ```lua
 mpris_widget({
-    max_chars=34,
+    max_chars = 34,
 })
 ```
 
@@ -54,7 +54,7 @@ Text when no media player is up.
 
 ```lua
 mpris_widget({
-    empty_text="Nothing is playing",
+    empty_text = "Nothing's playing",
 })
 ```
 
@@ -64,7 +64,7 @@ Separator between title and artist.
 
 ```lua
 mpris_widget({
-    separator=" - ",
+    separator = " - ",
 })
 ```
 
@@ -75,6 +75,58 @@ Distplay a text (`"text"`), an icon (`"icon"`) or both (`"icon_text"`).
 ```lua
 mpris_widget({
     display="text",
+})
+```
+
+### icon_height
+
+The height of the icon when `display="icon_text"` or `display="icon"`.
+
+```lua
+mpris_widget({
+    display = "icon",
+    icon_height = 20,
+})
+```
+
+### icon_width
+
+The width of the icon when `display="icon_text"` or `display="icon"`.
+
+```lua
+mpris_widget({
+    display = "icon_text",
+    icon_width = 15,
+})
+```
+
+### font
+
+Text font for the widget.
+
+```lua
+mpris_widget({
+    font = "Hack Nerd Font 11",
+})
+```
+
+### fg
+
+Text color for the popup.
+
+```lua
+mpris_widget({
+    fg = "#959CB7",
+})
+```
+
+### bg
+
+Background color for the popup.
+
+```lua
+mpris_widget({
+    bg = "#171717",
 })
 ```
 
