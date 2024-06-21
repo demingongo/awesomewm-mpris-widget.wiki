@@ -130,6 +130,85 @@ mpris_widget({
 })
 ```
 
+### bgimage
+
+Background image for the popup.
+
+```lua
+local gears = require("gears")
+
+mpris_widget({
+    bgimage = gears.surface.load_uncached(os.getenv("HOME") .. "/Pictures/starry-night-400.jpg"),
+})
+```
+
+### popup_font
+
+Text font for the popup.
+
+```lua
+mpris_widget({
+    popup_font = "Terminus 12",
+})
+```
+
+### popup_border_width
+
+The border's width of the popup.
+
+```lua
+mpris_widget({
+    popup_border_width = 1,
+})
+```
+
+### popup_border_color
+
+The border's color of the popup.
+
+```lua
+mpris_widget({
+    popup_border_color = "#303446",
+})
+```
+
+### popup_maximum_width
+
+Maximum width of the popup.
+
+```lua
+mpris_widget({
+    popup_maximum_width = 400,
+})
+```
+
+### media_icons
+
+Table of keys and values. The key is the name of the client (e.g.: `firefox`, `spotify`, ...) and the value is the icon's path.
+
+```lua
+mpris_widget({
+    media_icons = {
+        mpv = "/usr/share/icons/hicolor/scalable/apps/mpv.svg",
+        rhythmbox = "/usr/share/icons/hicolor/scalable/apps/org.gnome.Rhythmbox3.svg",
+    },
+})
+```
+
+### media_icons.default
+
+Path to a default icon if no icon was found for a media player.
+
+```lua
+mpris_widget({
+    media_icons = {
+        default = os.getenv("HOME") .. "/Pictures/musical-note.jpg",
+        mpv = "/usr/share/icons/hicolor/scalable/apps/mpv.svg",
+        rhythmbox = "/usr/share/icons/hicolor/scalable/apps/org.gnome.Rhythmbox3.svg",
+    },
+})
+```
+
 ## Reference
 
 | Name | Default | Description |
