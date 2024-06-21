@@ -373,7 +373,3 @@ mpris_widget({
 | `scroll.fps` | `10` | The number of frames per second that the widget should draw|
 | `scroll.margin_top` | `5` | Scrolling animation margin top (useful when `scroll.orientation="vertical"`) |
 | `scroll.margin_bottom` | `5` | Scrolling animation margin bottom (useful when `scroll.orientation="vertical"`) |
-| `all_clients_closed` | `nil` | Function to execute when all media players got closed |
-| `clients_running` | `nil` | Function to execute when media players started |
-| `updated_callback` | `nil` | Function to execute when main media player gets updated |
-| `create_popup_row` | `nil` | Function that should return a widget that will represent a row for the popup |
