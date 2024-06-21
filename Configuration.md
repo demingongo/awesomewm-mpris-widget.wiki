@@ -209,6 +209,137 @@ mpris_widget({
 })
 ```
 
+### ignore_player
+
+String of media players to ignore separated by comma (e.g.: `"firefox,musikcube,totem"`).
+
+```lua
+mpris_widget({
+    ignore_player = "musikcube,totem",
+})
+```
+
+### timeout
+
+The time interval in seconds at which the widget will be updated.
+
+```lua
+mpris_widget({
+    timeout = 3,
+})
+```
+
+### scroll.enabled
+
+Enable/disable scrolling text.
+
+```lua
+mpris_widget({
+    scroll = {
+        enabled = true,
+    },
+})
+```
+
+### scroll.orientation
+
+`"horizontal"` or `"vertical"` scroll.
+
+```lua
+mpris_widget({
+    scroll = {
+        enabled = true,
+        orientation = "horizontal",
+    },
+})
+```
+
+### scroll.max_size
+
+The widget's maximum width.
+
+```lua
+mpris_widget({
+    scroll = {
+        enabled = true,
+        orientation = "horizontal",
+        max_size = 170,
+    },
+})
+```
+
+### scroll.step_function
+
+The step function. Check the available [step functions](https://awesomewm.org/doc/api/classes/wibox.container.scroll.html#Functions).
+
+```lua
+local wibox = require("wibox")
+
+mpris_widget({
+    scroll = {
+        enabled = true,
+        orientation = "horizontal",
+        step_function = wibox.container.scroll.step_functions.linear_increase,
+    },
+})
+```
+
+### scroll.speed
+
+The speed of the scrolling animation.
+
+```lua
+mpris_widget({
+    scroll = {
+        enabled = true,
+        orientation = "horizontal",
+        speed = 20,
+    },
+})
+```
+
+### scroll.fps
+
+The number of frames per second that the widget should draw.
+
+```lua
+mpris_widget({
+    scroll = {
+        enabled = true,
+        orientation = "horizontal",
+        fps = 10,
+    },
+})
+```
+
+### scroll.margin_top
+
+Scrolling animation margin top. Useful when `scroll.orientation="vertical"`.
+
+```lua
+mpris_widget({
+    scroll = {
+        enabled = true,
+        orientation = "vertical",
+        margin_top= 6,
+    },
+})
+```
+
+### scroll.margin_bottom
+
+Scrolling animation margin bottom. Useful when `scroll.orientation="vertical"`.
+
+```lua
+mpris_widget({
+    scroll = {
+        enabled = true,
+        orientation = "vertical",
+        margin_bottom= 6,
+    },
+})
+```
+
 ## Reference
 
 | Name | Default | Description |
@@ -232,12 +363,17 @@ mpris_widget({
 | `media_icons` | `nil` | Table of keys and values. The key is the name of the client (e.g.: `firefox`, `spotify`, ...) and the value is the icon's path |
 | `media_icons.default` | `nil` | Path to a default icon if no icon was found for a media player |
 | `ignore_player` | `nil` | String of media players to ignore separated by comma (e.g.: `"firefox,musikcube,totem"`) |
-| `timeout` | `3` | check interval in seconds |
-| `scroll` | `400` | Table of keys and values to configure the scrolling text ability |
+| `timeout` | `3` | The time interval in seconds at which the widget will be updated. |
+| `scroll` | `nil` | Table of keys and values to configure the scrolling text ability |
 | `scroll.enabled` | `false` | Enable/disable scrolling text |
 | `scroll.orientation` | `"horizontal"` | `"horizontal"` or `"vertical"` scroll |
 | `scroll.max_size` | `170` | Widget's maximum width |
-| `scroll.step_function` | [`waiting_nonlinear_back_and_forth`](https://awesomewm.org/doc/api/classes/wibox.container.scroll.html#scroll.step_functions.waiting_nonlinear_back_and_forth) | Scrolling function |
-| `scroll.speed` | `8` when `scroll.orientation="vertical"`, otherwise `20` | Scrolling speed |
-| `scroll.fps` | `10` | Scrolling fps|
-| `scroll.margin_top` | `5` | Scrolling margin top (useful when `scroll.orientation="vertical"`) |
+| `scroll.step_function` | [`waiting_nonlinear_back_and_forth`](https://awesomewm.org/doc/api/classes/wibox.container.scroll.html#scroll.step_functions.waiting_nonlinear_back_and_forth) | Step function |
+| `scroll.speed` | `8` when `scroll.orientation="vertical"`, otherwise `20` | Speed of the scrolling animation |
+| `scroll.fps` | `10` | The number of frames per second that the widget should draw|
+| `scroll.margin_top` | `5` | Scrolling animation margin top (useful when `scroll.orientation="vertical"`) |
+| `scroll.margin_bottom` | `5` | Scrolling animation margin bottom (useful when `scroll.orientation="vertical"`) |
+| `all_clients_closed` | `nil` | Function to execute when all media players got closed |
+| `clients_running` | `nil` | Function to execute when media players started |
+| `updated_callback` | `nil` | Function to execute when main media player gets updated |
+| `create_popup_row` | `nil` | Function that should return a widget that will represent a row for the popup |
