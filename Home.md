@@ -1,5 +1,3 @@
-## awesomewm-mpris-widget wiki!
-
 MPRIS widget for AwesomeWM.
 
 Play and select the media player you want to control.
