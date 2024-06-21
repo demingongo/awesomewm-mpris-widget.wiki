@@ -1,4 +1,4 @@
-# awesomewm-mpris-widget wiki!
+## awesomewm-mpris-widget wiki!
 
 MPRIS widget for AwesomeWM.
 
@@ -16,4 +16,24 @@ Clone the repo under **~/.config/awesome/**:
 
 ```sh
 git clone https://github.com/demingongo/awesomewm-mpris-widget.git ~/.config/awesome/awesomewm-mpris-widget
+```
+
+## Usage
+
+```lua
+local mpris_widget = require("awesomewm-mpris-widget")
+
+local my_mpris_widget = mpris_widget({
+    -- configuration
+})
+```
+
+or
+
+```lua
+local mpris_widget = require("awesomewm-mpris-widget")
+
+local my_mpris_widget = mpris_widget {
+    -- configuration
+}
 ```
