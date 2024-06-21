@@ -16,6 +16,28 @@ local my_mpris_widget = mpris_widget({
 })
 ```
 
+## Configuration properties
+
+### state_playing
+
+Displays when a media is playing
+
+```lua
+mpris_widget({
+    state_playing="Playing: ",
+})
+```
+
+### state_paused
+
+Displays when a media is playing
+
+```lua
+mpris_widget({
+    state_paused="Paused: ",
+})
+```
+
 ## Reference
 
 | Name | Default | Description |
