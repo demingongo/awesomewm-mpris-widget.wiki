@@ -1,2 +1,50 @@
-# Configuration
+## Usage
 
+```lua
+local mpris_widget = require("awesomewm-mpris-widget")
+
+local my_mpris_widget = mpris_widget({
+    ignore_player="firefox",
+    timeout = 3,
+    max_chars = -1,
+    scroll = {
+        enabled = true,
+        position = "vertical",
+        margin_top = 5,
+        margin_bottom = 5,
+    },
+})
+```
+
+## Reference
+
+| Name | Default | Description |
+|---|---|---|
+| `state_playing` | `"󰝚  "` | Displays when a media is playing |
+| `state_paused` | `"  "` | Displays when a media is paused |
+| `max_chars`| `34`| Maximum characters. Set it to `-1` to disable this parameter |
+| `empty_text` | `""` | Text when no media player is up |
+| `separator` | `" - "` | Separator between title and artist |
+| `display` | `"text"` | `"text"`, `"icon_text"` or `"icon"` |
+| `icon_height` | `nil` | The height of the icon when `display="icon_text"` or `display="icon"` |
+| `icon_width` | `nil` | The width of the icon when `display="icon_text"` or `display="icon"` |
+| `font` | `theme.font` | Font for the widget |
+| `fg` | `theme.fg_normal` | Text color for the popup |
+| `bg` | `theme.bg_normal` | Background color for the popup |
+| `bgimage` | `nil` | Background image for the popup |
+| `popup_font` | `theme.font` | Font for the popup |
+| `popup_border_width` | `1` | Border's width for the popup |
+| `popup_border_color` | `theme.bg_focus` | Border's color for the popup |
+| `popup_maximum_width` | `400` | Maximum width of the popup |
+| `media_icons` | `nil` | Table of keys and values. The key is the name of the client (e.g.: `firefox`, `spotify`, ...) and the value is the icon's path |
+| `media_icons.default` | `nil` | Path to a default icon if no icon was found for a media player |
+| `ignore_player` | `nil` | String of media players to ignore separated by comma (e.g.: `"firefox,musikcube,totem"`) |
+| `timeout` | `3` | check interval in seconds |
+| `scroll` | `400` | Table of keys and values to configure the scrolling text ability |
+| `scroll.enabled` | `false` | Enable/disable scrolling text |
+| `scroll.orientation` | `"horizontal"` | `"horizontal"` or `"vertical"` scroll |
+| `scroll.max_size` | `170` | Widget's maximum width |
+| `scroll.step_function` | [`waiting_nonlinear_back_and_forth`](https://awesomewm.org/doc/api/classes/wibox.container.scroll.html#scroll.step_functions.waiting_nonlinear_back_and_forth) | Scrolling function |
+| `scroll.speed` | `8` when `scroll.orientation="vertical"`, otherwise `20` | Scrolling speed |
+| `scroll.fps` | `10` | Scrolling fps|
+| `scroll.margin_top` | `5` | Scrolling margin top (useful when `scroll.orientation="vertical"`) |
