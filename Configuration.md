@@ -20,7 +20,7 @@ local my_mpris_widget = mpris_widget({
 
 ### state_playing
 
-Displays when a media is playing
+Displays when a media is playing.
 
 ```lua
 mpris_widget({
@@ -30,11 +30,51 @@ mpris_widget({
 
 ### state_paused
 
-Displays when a media is playing
+Displays when a media is paused.
 
 ```lua
 mpris_widget({
     state_paused="Paused: ",
+})
+```
+
+### max_chars
+
+Maximum characters. Set it to `-1` to disable this parameter.
+
+```lua
+mpris_widget({
+    max_chars=34,
+})
+```
+
+### empty_text
+
+Text when no media player is up.
+
+```lua
+mpris_widget({
+    empty_text="Nothing is playing",
+})
+```
+
+### separator
+
+Separator between title and artist.
+
+```lua
+mpris_widget({
+    separator=" - ",
+})
+```
+
+### display
+
+Distplay a text (`"text"`), an icon (`"icon"`) or both (`"icon_text"`).
+
+```lua
+mpris_widget({
+    display="text",
 })
 ```
 
