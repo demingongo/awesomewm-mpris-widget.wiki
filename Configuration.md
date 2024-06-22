@@ -345,12 +345,16 @@ mpris_widget({
 Function that returns a widget that will display as a row for the popup. It receives [row_metadata](#row_metadata) of a player as a parameters.
 
 ```lua
+local gears      = require("gears")
+local xml_escape = require("gears.string").xml_escape;
+local wibox      = require("wibox")
+
 local MyPopupRow = {
-    artist = nil,
-    title = nil,
-    album = nil,
-    art_url = nil,
-    state = nil,
+    artist      = nil,
+    title       = nil,
+    album       = nil,
+    art_url     = nil,
+    state       = nil,
     is_selected = nil,
     widget = nil
 }
@@ -383,39 +387,39 @@ mpris_widget({
                     {
                         {
                             {
-                                image = row_metadata.icon,
-                                forced_width = 48,
+                                image         = row_metadata.icon,
+                                forced_width  = 48,
                                 forced_height = 48,
-                                widget = wibox.widget.imagebox
+                                widget        = wibox.widget.imagebox
                             },
                             {
                                 {
-                                    markup = "<b>" .. escape_f(row_metadata.title) .. "</b>",
+                                    markup = "<b>" .. xml_escape(row_metadata.title) .. "</b>",
                                     widget = wibox.widget.textbox
                                 },
                                 {
-                                    text = row_metadata.artist,
+                                    text   = row_metadata.artist,
                                     widget = wibox.widget.textbox
                                 },
                                 {
-                                    markup = "<i>" .. escape_f(row_metadata.album ~= "N/A" and row_metadata.album or " ") .. "</i>",
+                                    markup = "<i>" .. xml_escape(row_metadata.album ~= "N/A" and row_metadata.album or " ") .. "</i>",
                                     widget = wibox.widget.textbox
                                 },
                                 layout = wibox.layout.fixed.vertical
                             },
                             spacing = 12,
-                            layout = wibox.layout.fixed.horizontal
+                            layout  = wibox.layout.fixed.horizontal
                         },
                         margins = 8,
-                        widget = wibox.container.margin
+                        widget  = wibox.container.margin
                     },
-                    bg = COLORS.background .. "dd",
+                    bg     = "#393552",
                     widget = wibox.container.background
                 },
                 shape              = gears.shape.rectangle,
-                shape_border_color = COLORS.background,
+                shape_border_color = "#393552",
                 shape_border_width = 4,
-                widget = wibox.container.background
+                widget             = wibox.container.background
             }
             popup_row:connect_signal("button::release", function(self, _, _, button)
                 if button == 1 then
@@ -423,13 +427,13 @@ mpris_widget({
                 end
             end)
             rows_list[metadata.instance] = MyPopupRow:new {
-                artist = row_metadata.artist,
-                title = row_metadata.title,
-                album = row_metadata.album,
-                art_url = row_metadata.art_url,
-                state = row_metadata.state,
+                artist      = row_metadata.artist,
+                title       = row_metadata.title,
+                album       = row_metadata.album,
+                art_url     = row_metadata.art_url,
+                state       = row_metadata.state,
                 is_selected = row_metadata.is_selected,
-                widget = popup_row
+                widget      = popup_row
             }
         end
         -- return the row
