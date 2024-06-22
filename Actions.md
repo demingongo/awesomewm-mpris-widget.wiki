@@ -27,6 +27,7 @@ my_mpris_widget:next()
 Rewind, fast backwards (in seconds).
 
 ```lua
+-- Rewind 5 seconds
 my_mpris_widget:step_backward(5)
 ```
 
@@ -35,6 +36,7 @@ my_mpris_widget:step_backward(5)
 Fast forward (in seconds).
 
 ```lua
+-- Fast forward 5 seconds
 my_mpris_widget:step_forward(5)
 ```
 
@@ -45,10 +47,12 @@ Play the media at a desired number of seconds.
 ```lua
 -- Go to the 79th second
 my_mpris_widget:seek_position("79")
-
+```
+```lua
 -- Fast forward 5 seconds
 my_mpris_widget:seek_position("5+")
-
+```
+```lua
 -- Rewind 5 seconds
 my_mpris_widget:seek_position("5-")
 ```
