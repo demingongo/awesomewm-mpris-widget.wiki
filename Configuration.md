@@ -340,7 +340,13 @@ mpris_widget({
 })
 ```
 
-## Reference
+### create_popup_row
+
+Function that returns a widget that will represent a row for the popup. It receives [row_metadata](###row_metadata) of a player as a parameters
+
+## References
+
+### List
 
 | Name | Default | Description |
 |---|---|---|
@@ -373,3 +379,38 @@ mpris_widget({
 | `scroll.fps` | `10` | The number of frames per second that the widget should draw|
 | `scroll.margin_top` | `5` | Scrolling animation margin top (useful when `scroll.orientation="vertical"`) |
 | `scroll.margin_bottom` | `5` | Scrolling animation margin bottom (useful when `scroll.orientation="vertical"`) |
+| `create_popup_row` | `nil` | Function that should return a widget that will represent a row for the popup |
+
+### row_metadata
+
+A table with the following properties:
+
+- **album**
+- **album_artist**
+- **art_url**
+- **artist**
+- **icon**
+- **instance** _(e.g.: `firefox.instance_1_1862`)_
+- **player_name** _(e.g.: `firefox`)_
+- **state** _(e.g.: `Playing`)_
+- **title**
+- **is_selected** __(`boolean`)__
+
+and the following methods:
+
+- **play_pause**: _Play/pause toggle._
+    ```lua
+    row_metadata:play_pause()
+    ```
+- **previous**: Skip backward (to the start or previous file/track/chapter).
+    ```lua
+    row_metadata:previous()
+    ```
+- **next**: Skip forward (to the next file/track/chapter).
+    ```lua
+    row_metadata:next()
+    ```
+- **select**: Select the player instance to control.
+    ```lua
+    row_metadata:select()
+    ```
