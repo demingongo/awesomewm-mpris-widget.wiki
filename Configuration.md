@@ -85,7 +85,7 @@ The height of the icon when `display="icon_text"` or `display="icon"`.
 ```lua
 mpris_widget({
     display = "icon",
-    icon_height = 20,
+    icon_height = 24,
 })
 ```
 
@@ -96,7 +96,7 @@ The width of the icon when `display="icon_text"` or `display="icon"`.
 ```lua
 mpris_widget({
     display = "icon_text",
-    icon_width = 15,
+    icon_width = 24,
 })
 ```
 
