@@ -38,10 +38,10 @@ local my_mpris_widget = mpris_widget {
 
 ### Functionalities
 
-The default configuration displays the artist and title of the media. 
+The **default configuration** displays the artist and title of the media. 
 
-The left mouse button lets you play/pause the current media displaying. 
+Click on the widget with the **left mouse button** to **play/pause** the current media displaying. 
 
-The right mouse button opens/closes up a popup with the list of players detected. Select a player to control in the list with the left mouse button. 
+Click on the widget with the **right mouse button** to **show/hide** a **popup** with the list of players detected. **Select a player** to control in the list with the **left mouse button**. 
 
 ![awesomewm-mpris-widget example](https://raw.githubusercontent.com/demingongo/awesomewm-mpris-widget/main/awesomewm-mpris-widget.gif)
