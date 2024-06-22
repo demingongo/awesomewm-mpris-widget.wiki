@@ -383,7 +383,7 @@ Function that returns a widget that will represent a row for the popup. It recei
 
 ### row_metadata
 
-A table with the following properties:
+A `table` with the following <u>properties</u>:
 
 - **album**
 - **album_artist**
@@ -396,7 +396,7 @@ A table with the following properties:
 - **title**
 - **is_selected** __(`boolean`)__
 
-and the following methods:
+and the following <u>methods</u>:
 
 - **play_pause**: _Play/pause toggle._
     ```lua
