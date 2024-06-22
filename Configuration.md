@@ -378,7 +378,7 @@ local rows_list = {}
 
 mpris_widget({
     create_popup_row = function(row_metadata)
-        if rows_list[metadata.instance] and rows_list[metadata.instance]:compare(metadata) then
+        if rows_list[row_metadata.instance] and rows_list[row_metadata.instance]:compare(row_metadata) then
             -- nothing changed for that player
         else
             -- create a row
@@ -426,7 +426,7 @@ mpris_widget({
                     row_metadata:select()
                 end
             end)
-            rows_list[metadata.instance] = MyPopupRow:new {
+            rows_list[row_metadata.instance] = MyPopupRow:new {
                 artist      = row_metadata.artist,
                 title       = row_metadata.title,
                 album       = row_metadata.album,
@@ -437,7 +437,7 @@ mpris_widget({
             }
         end
         -- return the row
-        return rows_list[metadata.instance].widget;
+        return rows_list[row_metadata.instance].widget;
     end
 })
 ```
