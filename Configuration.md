@@ -508,6 +508,29 @@ and the following <u>methods</u>:
     ```lua
     row_metadata:next()
     ```
+- **step_backward**: Rewind, fast backwards (in seconds).
+    ```lua
+    -- Rewind 5 seconds
+    row_metadata:step_backward(5)
+    ```
+- **step_forward**: Fast forward (in seconds).
+    ```lua
+    -- Fast forward 5 seconds
+    row_metadata:step_forward(5)
+    ```
+- **seek_position**: Play the media at a desired number of seconds.
+    ```lua
+    -- Go to the 79th second
+    row_metadata:seek_position("79")
+    ```
+    ```lua
+    -- Fast forward 5 seconds
+    row_metadata:seek_position("5+")
+    ```
+    ```lua
+    -- Rewind 5 seconds
+    row_metadata:seek_position("5-")
+    ```
 - **select**: Select the player instance to control.
     ```lua
     row_metadata:select()
