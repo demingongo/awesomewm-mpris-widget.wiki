@@ -34,8 +34,6 @@ mpris_widget({
 })
 ```
 
-### create_popup_row
-
 ## Reference
 
 ### metadata
