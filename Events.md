@@ -1,3 +1,5 @@
+## List of events
+
 ### all_clients_closed
 
 Called after all media players got closed.
@@ -34,7 +36,7 @@ mpris_widget({
 })
 ```
 
-## Reference
+## References
 
 ### metadata
 
