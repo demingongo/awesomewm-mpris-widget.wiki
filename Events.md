@@ -26,7 +26,7 @@ mpris_widget({
 
 ### updated_callback
 
-Called after the main media player gets updated. It receives [metadata](###metadata) of the player as a parameter.
+Called after the main media player gets updated. It receives [metadata](#metadata) of the player as a parameter.
 
 ```lua
 mpris_widget({
