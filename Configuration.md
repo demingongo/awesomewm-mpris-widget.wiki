@@ -342,7 +342,7 @@ mpris_widget({
 
 ### create_popup_row
 
-Function that returns a widget that will represent a row for the popup. It receives [row_metadata](###row_metadata) of a player as a parameters
+Function that returns a widget that will represent a row for the popup. It receives [row_metadata](#row_metadata) of a player as a parameters
 
 ## References
 
