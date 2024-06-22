@@ -490,8 +490,10 @@ A `table` with the following <u>properties</u>:
 - **icon**
 - **instance** _(e.g.: `firefox.instance_1_1862`)_
 - **player_name** _(e.g.: `firefox`)_
+- **position**
 - **state** _(e.g.: `Playing`)_
 - **title**
+- **total_length**
 - **is_selected** __(`boolean`)__
 
 and the following <u>methods</u>:
