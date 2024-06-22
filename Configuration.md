@@ -342,7 +342,101 @@ mpris_widget({
 
 ### create_popup_row
 
-Function that returns a widget that will represent a row for the popup. It receives [row_metadata](#row_metadata) of a player as a parameters
+Function that returns a widget that will display as a row for the popup. It receives [row_metadata](#row_metadata) of a player as a parameters.
+
+```lua
+local MyPopupRow = {
+    artist = nil,
+    title = nil,
+    album = nil,
+    art_url = nil,
+    state = nil,
+    is_selected = nil,
+    widget = nil
+}
+
+function MyPopupRow:new (row_metadata)
+    setmetatable(row_metadata, self)
+    self.__index = self
+    return row_metadata
+end
+
+function MyPopupRow:compare(row_metadata)
+    return self.artist == row_metadata.artist
+        and self.title == row_metadata.title
+        and self.album == row_metadata.album
+        and self.art_url == row_metadata.art_url
+        and self.state == row_metadata.state
+        and self.is_selected == row_metadata.is_selected
+end
+
+local rows_list = {}
+
+mpris_widget({
+    create_popup_row = function(row_metadata)
+        if rows_list[metadata.instance] and rows_list[metadata.instance]:compare(metadata) then
+            -- nothing changed for that player
+        else
+            -- create a row
+            local popup_row = wibox.widget {
+                {
+                    {
+                        {
+                            {
+                                image = row_metadata.icon,
+                                forced_width = 48,
+                                forced_height = 48,
+                                widget = wibox.widget.imagebox
+                            },
+                            {
+                                {
+                                    markup = "<b>" .. escape_f(row_metadata.title) .. "</b>",
+                                    widget = wibox.widget.textbox
+                                },
+                                {
+                                    text = row_metadata.artist,
+                                    widget = wibox.widget.textbox
+                                },
+                                {
+                                    markup = "<i>" .. escape_f(row_metadata.album ~= "N/A" and row_metadata.album or " ") .. "</i>",
+                                    widget = wibox.widget.textbox
+                                },
+                                layout = wibox.layout.fixed.vertical
+                            },
+                            spacing = 12,
+                            layout = wibox.layout.fixed.horizontal
+                        },
+                        margins = 8,
+                        widget = wibox.container.margin
+                    },
+                    bg = COLORS.background .. "dd",
+                    widget = wibox.container.background
+                },
+                shape              = gears.shape.rectangle,
+                shape_border_color = COLORS.background,
+                shape_border_width = 4,
+                widget = wibox.container.background
+            }
+            popup_row:connect_signal("button::release", function(self, _, _, button)
+                if button == 1 then
+                    row_metadata:select()
+                end
+            end)
+            rows_list[metadata.instance] = MyPopupRow:new {
+                artist = row_metadata.artist,
+                title = row_metadata.title,
+                album = row_metadata.album,
+                art_url = row_metadata.art_url,
+                state = row_metadata.state,
+                is_selected = row_metadata.is_selected,
+                widget = popup_row
+            }
+        end
+        -- return the row
+        return rows_list[metadata.instance].widget;
+    end
+})
+```
 
 ## References
 
